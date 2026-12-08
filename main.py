@@ -29,6 +29,8 @@ def validate(text):
         raise ValueError(f"text is {len(text)} characters, the gate takes 1 to 280")
     if not text.strip():
         raise ValueError("text is only white space")
+    if "\n" in text or "\r" in text:
+        raise ValueError("a diary line is one line: no line breaks")
     try:
         text.encode("utf-8")
     except UnicodeEncodeError as exc:  # cannot happen for our literal, kept as a guard
